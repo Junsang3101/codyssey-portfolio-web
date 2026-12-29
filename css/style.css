@@ -1,0 +1,253 @@
+:root {
+   color-scheme: light dark;
+
+   --bg: light-dark(#b9b9b9, #1f1f1f);
+   --surface: light-dark(#e4e4e4, #383838);
+   --container: light-dark(#d3d3d3, #424242);
+   --font: light-dark(#4d4d4d, #b6b6b6);
+   --title: light-dark(#000000, #ffffff);
+}
+:root[data-theme="light"] {
+   color-scheme: light;
+}
+:root[data-theme="dark"] {
+   color-scheme: dark;
+}
+
+/* 색칠하는 클래스 */
+.background { background-color: var(--bg); }
+.surface { background-color: var(--surface); }
+.container { background-color: var(--container); }
+.title { color: var(--title) }
+.font { color: var(--font) }
+
+/* 애니메이션 */
+.hover-bubble {
+   display: inline-block;
+   transition: transform 0.2s ease, filter 0.2s ease;
+}
+.hover-bubble:hover {
+   transform: scale(1.08);
+}
+
+html {
+   scroll-snap-type: y mandatory;
+   scroll-behavior: smooth;
+   font-size: 16px;
+}
+
+body {
+   padding: 0;
+   margin: 0;
+   font-family: Arial, sans-serif;
+   font-size: 1rem;
+}
+
+button {
+   background-color: red;
+}
+
+a {
+   text-decoration: none;
+   font-weight: bold;
+}
+
+.card {
+   margin: 1rem 1rem 1rem 1rem;
+   padding: 1rem;
+   width: fit-content;
+   height: fit-content;
+   border-radius: 1.3rem;
+}
+
+.a-btn {
+   width: 5rem;
+   height: 2rem;
+   border-radius: 1rem;
+   text-align: center;
+   align-content: center;
+}
+
+/* 섹션별 클래스 선택자 */
+/* snap 설정 */
+
+.snap-page {
+   display: flex;
+   flex-direction: column;
+   bottom: 0rem;
+   min-height: 100dvh;
+   scroll-snap-align: start;
+   scroll-snap-stop: stop;
+   justify-content: start;
+
+   margin-left: 3rem;
+   margin-right: 3rem;
+}
+
+.section-title {
+   font-size: 3rem;
+   padding-left: 3rem;
+}
+
+/* header */
+
+.menubar { 
+   position: fixed;
+   top: 1rem;
+   right: 1rem;
+   padding: 1rem;
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   border-radius: 1rem;
+   gap: 1rem
+}
+.desktop-menubar {
+   display: none;
+}
+.menu-toggle {
+   font-size: 2rem;
+   background: none;
+   border: none;
+   align-self: flex-end;
+}
+.menu-list {
+   display: none;
+   justify-content: center;
+   justify-items: center;
+   list-style-type: none;
+   flex-direction: column;
+   position: relative;
+   padding: 0;
+   margin: 0;
+   gap: 1.5rem;
+}
+.menu-link {
+   font-size: 1.3rem;
+}
+
+/* hero */
+
+.hero > h2 {
+   font-size: 4rem;
+   margin: 0rem 0;
+   padding: 3rem;
+   text-align: start;
+}
+.hero-container {
+   display: flex;
+   flex-direction: column;
+   padding-left: 3rem;
+   padding-right: 3rem;
+   padding-bottom: 3rem;
+   justify-content: center;
+   gap: 2rem;
+}
+
+/* about */
+
+.about-style {
+   display: flex;
+}
+
+.profile_img {
+   width: 10rem;
+   height: 10rem;
+}
+
+/* skills */
+
+.skills-icons {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   justify-items: center;
+}
+.skills-icons > img {
+   width: 5rem;
+   height: 5rem;
+   padding: 1rem;
+}
+
+/* contact */
+.contact-form {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   grid-template-rows: repeat(3, auto);
+   margin: 0 auto;
+   border-radius: 5px;
+   padding-top: 10px;
+   padding-bottom: 10px;
+   padding-left: 10px;
+   padding-right: 21px;
+   width: fit-content;
+   height: fit-content;
+}
+.contact-form > :is(input[type="text"], input[type="email"], textarea) {
+   grid-column: 2 / span 2;
+   width: 100%;
+   padding: 5px;
+   margin-bottom: 10px;
+   border-radius: 5px;
+}
+#submit-btn {
+   grid-column: 1 / span 2;
+   justify-self: center;
+   padding: 10px 20px;
+   border-radius: 5px;
+   cursor: pointer;
+}
+
+/* footer */
+
+footer > *{
+   text-align: center;
+   text-decoration: none;
+}
+
+/* 화면 크기에 따른 오버라이딩 */
+@media (min-width: 768px) {
+   .skills-icons {
+      grid-template-columns: repeat(4, 1fr);
+   }
+}
+@media (min-width: 1024px) {
+   html {
+      font-size: 20px;
+   }
+   .hero > h2 {
+      padding-top: 4rem;
+   }
+   .section-title {
+      padding-top: 1rem;
+   }
+   .menubar {
+      display: none;
+   }
+   .desktop-menubar {
+      display: flex;
+      position: fixed;
+      width: 100%;
+      align-items: center;
+   }
+   .desktop-menu-list {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      list-style-type: none;
+      width: 100%;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      padding: 0rem;
+      gap: 7rem;
+   }
+   .hero-container {
+      display: flex;
+      flex-direction: row;
+      padding-left: 3rem;
+      padding-right: 3rem;
+      padding-bottom: 3rem;
+      justify-content: center;
+      gap: 5rem;
+   }
+}

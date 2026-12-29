@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title id="title">나를 소개하는 웹페이지</title>
+   <link rel="stylesheet" href="css/style.css">
+   <script src="js/script.js" defer></script>
+</head>
+<body class="background">
+   <header>
+      <nav class="menubar background" id="menu">
+         <button class="menu-toggle" id="menu-toggle">
+            <span class="hover-bubble">☰</span>
+         </button>
+         <ul id="menu-list" class="menu-list">
+            <li><a href="#hero" class="menu-link font hover-bubble">home</a></li>
+            <li><a href="#about" class="menu-link font hover-bubble">about</a></li>
+            <li><a href="#skills" class="menu-link font hover-bubble">skills</a></li>
+            <li><a href="#projects" class="menu-link font hover-bubble">projects</a></li>
+            <li><a href="#contact" class="menu-link font hover-bubble">contact</a></li>
+         </ul>
+      </nav>
+
+      <nav class="desktop-menubar container" id="desktop-menu">
+         <ul id="desktop-menu-list" class="desktop-menu-list">
+            <li><a href="#hero" class="menu-link font hover-bubble">home</a></li>
+            <li><a href="#about" class="menu-link font hover-bubble">about</a></li>
+            <li><a href="#skills" class="menu-link font hover-bubble">skills</a></li>
+            <li><a href="#projects" class="menu-link font hover-bubble">projects</a></li>
+            <li><a href="#contact" class="menu-link font hover-bubble">contact</a></li>
+         </ul>
+   </nav>
+   </header>
+
+   <main>
+      <section id="hero" class="hero snap-page surface">
+         <h2 class="text title">
+            안녕하세요,<br>
+            개발자<br>
+            배준상입니다.
+         </h2>
+         <div class="hero-container">
+            <button class="hover-bubble">about</button>
+            <button class="hover-bubble">skills</button>
+            <button class="hover-bubble">project</button>
+            <button class="hover-bubble">contact</button>
+         </div>
+      </section>
+
+      <section id="about" class="about snap-page surface">
+         <h3 class="section-title title">About</h3>
+         <div class="card about-style">
+            <img src="images/profile.svg" alt="profile_img" class="profile_img">
+            <p>저는 직접 만들어보며 배우는 것을 좋아합니다.<br>
+               이를 기반으로 AI를 활용해 나가고 싶습니다.</p>
+         </div>
+      </section>
+
+      <section id="skills" class="skills snap-page surface">
+         <h3 class="section-title title">Skills</h3>
+         <div class="skills-icons">
+            <img src="images/docker.svg" class="hover-bubble" alt="docker">
+            <img src="images/git.svg" class="hover-bubble" alt="git">
+            <img src="images/github.svg" class="hover-bubble" alt="github">
+            <img src="images/python.svg" class="hover-bubble" alt="python">
+            <img src="images/html5.svg" class="hover-bubble" alt="html5">
+            <img src="images/css.svg" class="hover-bubble" alt="css">
+            <img src="images/javascript.svg" class="hover-bubble" alt="javascript">
+         </div>
+      </section>
+
+      <section id="projects" class="projects snap-page surface">
+         <h3 class="section-title title">Projects</h3>
+      </section> 
+
+
+   </main>
+   <div class="snap-page surface">
+      <section id="contact" class="contact">
+         <h3 class="section-title title">Contact</h3>
+         <form action="" class="contact-form background font">
+            <label for="name">이름:</label>
+            <input type="text" id="name" name="name" class="surface" required>
+            <label for="email">이메일:</label>
+            <input type="email" id="email" name="email" class="surface" required>
+            <label for="message">메시지:</label>
+            <textarea id="message" name="message" class="surface" required></textarea>
+            <button type="submit" id="submit-btn" class="hover-bubble font">보내기</button>
+         </form>
+      </section>
+      <footer>
+         <p class="font">&copy; 2026 배준상
+         | <a href="https://github.com/junsang3101" class="font">GitHub</a>
+         | 3101junsang@gmail.com
+         </p>
+      </footer>
+   </div>
+</body>
+</html>
