@@ -11,7 +11,7 @@ const goToProjects = document.querySelector('#goto-projects');
 const goToContact = document.querySelector('#goto-contact');
 const TopBtn = document.querySelector('#totop-btn');
 
-const THRESHOLD = '200';   // 위로 가기 버튼 나오는 위치
+const THRESHOLD = '300';   // 위로 가기 버튼 나오는 위치
 let ticking = false;       // 스크롤시 이벤트 실행 상태 플래그 변수
 
 class State{
