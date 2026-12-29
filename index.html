@@ -9,10 +9,8 @@
 </head>
 <body class="background">
    <header>
-      <nav class="menubar background" id="menu">
-         <button class="menu-toggle" id="menu-toggle">
-            <span class="hover-bubble">☰</span>
-         </button>
+      <nav class="menubar" id="menu">
+         <button class="menu-toggle hover-bubble" id="menu-toggle">☰</button>
          <ul id="menu-list" class="menu-list">
             <li><a href="#hero" class="menu-link font hover-bubble">home</a></li>
             <li><a href="#about" class="menu-link font hover-bubble">about</a></li>
@@ -22,7 +20,7 @@
          </ul>
       </nav>
 
-      <nav class="desktop-menubar container" id="desktop-menu">
+      <nav class="desktop-menubar hover-visible container" id="desktop-menu">
          <ul id="desktop-menu-list" class="desktop-menu-list">
             <li><a href="#hero" class="menu-link font hover-bubble">home</a></li>
             <li><a href="#about" class="menu-link font hover-bubble">about</a></li>
@@ -41,19 +39,19 @@
             배준상입니다.
          </h2>
          <div class="hero-container">
-            <button class="hover-bubble">about</button>
-            <button class="hover-bubble">skills</button>
-            <button class="hover-bubble">project</button>
-            <button class="hover-bubble">contact</button>
+            <button id="goto-about" class="hover-bubble container border">about</button>
+            <button id="goto-skills" class="hover-bubble container border">skills</button>
+            <button id="goto-projects" class="hover-bubble container border">project</button>
+            <button id="goto-contact" class="hover-bubble container border">contact</button>
          </div>
       </section>
 
       <section id="about" class="about snap-page surface">
          <h3 class="section-title title">About</h3>
-         <div class="card about-style">
+         <div class="about-style border">
             <img src="images/profile.svg" alt="profile_img" class="profile_img">
-            <p>저는 직접 만들어보며 배우는 것을 좋아합니다.<br>
-               이를 기반으로 AI를 활용해 나가고 싶습니다.</p>
+            <p class="introduction font">AI에게 대부분의 작업을 위임하지 않고 직접 만들어보며 배워 
+               적절히 지시하고 판단할 수 있게 되는 것을 지향합니다.</p>
          </div>
       </section>
 
@@ -74,8 +72,9 @@
          <h3 class="section-title title">Projects</h3>
       </section> 
 
-
    </main>
+   <button id="totop-btn" class="hover-bubble border">Top</button>
+
    <div class="snap-page surface">
       <section id="contact" class="contact">
          <h3 class="section-title title">Contact</h3>

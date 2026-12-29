@@ -3,7 +3,8 @@
 
    --bg: light-dark(#b9b9b9, #1f1f1f);
    --surface: light-dark(#e4e4e4, #383838);
-   --container: light-dark(#d3d3d3, #424242);
+   --container: light-dark(#f2f2f2, #424242);
+   --border: light-dark(#b9b9b9, #1f1f1f);
    --font: light-dark(#4d4d4d, #b6b6b6);
    --title: light-dark(#000000, #ffffff);
 }
@@ -14,20 +15,27 @@
    color-scheme: dark;
 }
 
-/* 색칠하는 클래스 */
+/* 색칠 */
 .background { background-color: var(--bg); }
 .surface { background-color: var(--surface); }
 .container { background-color: var(--container); }
+.border { border: 3px solid var(--border); }
 .title { color: var(--title) }
 .font { color: var(--font) }
 
-/* 애니메이션 */
+/* 호버 효과 */
 .hover-bubble {
    display: inline-block;
    transition: transform 0.2s ease, filter 0.2s ease;
 }
 .hover-bubble:hover {
    transform: scale(1.08);
+}
+.hover-visible {
+   opacity: 0%;
+}
+.hover-visible:hover {
+   opacity: 100%;
 }
 
 html {
@@ -44,20 +52,14 @@ body {
 }
 
 button {
-   background-color: red;
+   height: 2rem;
+   width: 5rem;
+   border-radius: 0.5rem;
 }
 
 a {
    text-decoration: none;
    font-weight: bold;
-}
-
-.card {
-   margin: 1rem 1rem 1rem 1rem;
-   padding: 1rem;
-   width: fit-content;
-   height: fit-content;
-   border-radius: 1.3rem;
 }
 
 .a-btn {
@@ -108,6 +110,8 @@ a {
 }
 .menu-toggle {
    font-size: 2rem;
+   width: fit-content;
+   height: fit-content;
    background: none;
    border: none;
    align-self: flex-end;
@@ -149,6 +153,16 @@ a {
 
 .about-style {
    display: flex;
+   margin: 1rem 1rem 1rem 1rem;
+   padding: 1rem;
+   width: fit-content;
+   height: fit-content;
+   border-radius: 1.3rem;
+   align-self: center;
+}
+
+.introduction {
+   margin: 2rem;
 }
 
 .profile_img {
@@ -184,7 +198,7 @@ a {
    height: fit-content;
 }
 .contact-form > :is(input[type="text"], input[type="email"], textarea) {
-   grid-column: 2 / span 2;
+   grid-column: 2;
    width: 100%;
    padding: 5px;
    margin-bottom: 10px;
@@ -203,6 +217,17 @@ a {
 footer > *{
    text-align: center;
    text-decoration: none;
+}
+
+#totop-btn {
+   position: fixed;
+   display: none;
+   width: min-content; 
+   height: min-content;
+   font-size: 1.3rem;
+   bottom: 1rem;
+   left: 50%;
+   align-self: center;
 }
 
 /* 화면 크기에 따른 오버라이딩 */
