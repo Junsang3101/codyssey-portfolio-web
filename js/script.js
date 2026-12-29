@@ -1,7 +1,10 @@
+const html = document.documentElement;
 const menuBar = document.querySelector('.menubar');
 const menuToggle = document.querySelector('.menu-toggle');
 const menuList = document.querySelector('.menu-list');
 const desktopMenu = document.querySelector('#desktop-menu');
+const themeToggleBtn = document.querySelector('#theme-toggle');
+const themeImg = document.querySelector('#theme-img');
 const goToAbout = document.querySelector('#goto-about');
 const goToSkills = document.querySelector('#goto-skills');
 const goToProjects = document.querySelector('#goto-projects');
@@ -12,10 +15,47 @@ const THRESHOLD = '200';   // 위로 가기 버튼 나오는 위치
 let ticking = false;       // 스크롤시 이벤트 실행 상태 플래그 변수
 
 class State{
-   constructor(theme = 'light') {
+   constructor(theme = 'none') {
       this.theme = theme;
    }
+
+   getSystemTheme() {
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return isDark ? 'dark' : 'light';
+   }
+
+   setThemeImg() {
+      if (this.theme === 'none' || this.theme === 'light') {
+         themeImg.src = 'images/sun-light.svg';
+      } else{
+         themeImg.src = 'images/half-moon.svg';
+      }
+   }
+
+   themeToggle() {
+      if (this.theme === 'none') {
+         this.theme = this.getSystemTheme();
+      } 
+      this.theme = (this.theme === 'dark') ? "light" : "dark";
+      this.setThemeImg();
+      this.applyTheme();
+   }
+
+   clearTheme() {
+      delete html.dataset.theme;
+   }
+   
+   applyTheme() {
+      if (this.theme != 'none') {
+         html.dataset.theme = this.theme;
+      }
+   }
 }
+
+let Status = new State();
+themeToggleBtn.addEventListener('click', ()=> {
+   Status.themeToggle();
+})
 
 // 메뉴 토글 버튼
 menuToggle.addEventListener('click', () => {

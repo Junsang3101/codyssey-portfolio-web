@@ -2,10 +2,10 @@
    color-scheme: light dark;
 
    --bg: light-dark(#b9b9b9, #1f1f1f);
-   --surface: light-dark(#e4e4e4, #383838);
-   --container: light-dark(#f2f2f2, #424242);
-   --border: light-dark(#b9b9b9, #1f1f1f);
-   --font: light-dark(#4d4d4d, #b6b6b6);
+   --surface: light-dark(#e4e4e4, #323232);
+   --container: light-dark(#f2f2f2, #535353);
+   --border: light-dark(#b9b9b9, #222222);
+   --font: light-dark(#4d4d4d, #e3e3e3);
    --title: light-dark(#000000, #ffffff);
 }
 :root[data-theme="light"] {
@@ -130,7 +130,13 @@ a {
 .menu-link {
    font-size: 1.3rem;
 }
-
+.theme-toggle {
+   width: min-content;
+   height: min-content;
+   border: 0px;
+   margin-left: 1rem;
+   margin-right: 1rem;
+}
 /* hero */
 
 .hero > h2 {
@@ -264,7 +270,7 @@ footer > *{
       margin-top: 0.5rem;
       margin-bottom: 0.5rem;
       padding: 0rem;
-      gap: 7rem;
+      gap: 5.5rem;
    }
    .hero-container {
       display: flex;
