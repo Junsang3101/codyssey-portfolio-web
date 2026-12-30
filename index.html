@@ -5,22 +5,27 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title id="title">나를 소개하는 웹페이지</title>
    <link rel="stylesheet" href="css/style.css">
-   <script src="js/script.js" defer></script>
+   <script src="js/main.js" defer></script>
 </head>
 <body class="background">
    <header>
+
       <nav class="menubar" id="menu">
          <button class="menu-toggle hover-bubble" id="menu-toggle">☰</button>
          <ul id="menu-list" class="menu-list">
+            <button id="theme-toggle" class="theme-toggle invisible-bg hover-bubble">
+               <img id="theme-img" src="images/half-moon.svg" alt="theme-button">
+            </button>
             <li><a href="#hero" class="menu-link font hover-bubble">home</a></li>
             <li><a href="#about" class="menu-link font hover-bubble">about</a></li>
             <li><a href="#skills" class="menu-link font hover-bubble">skills</a></li>
             <li><a href="#projects" class="menu-link font hover-bubble">projects</a></li>
             <li><a href="#contact" class="menu-link font hover-bubble">contact</a></li>
          </ul>
+
       </nav>
 
-      <nav class="desktop-menubar hover-visible container" id="desktop-menu">
+      <!-- <nav class="desktop-menubar hover-visible container" id="desktop-menu">
          <ul id="desktop-menu-list" class="desktop-menu-list">
             <li><a href="#hero" class="menu-link font hover-bubble">home</a></li>
             <li><a href="#about" class="menu-link font hover-bubble">about</a></li>
@@ -29,9 +34,9 @@
             <li><a href="#contact" class="menu-link font hover-bubble">contact</a></li>
          </ul>
          <button id="theme-toggle" class="theme-toggle hover-bubble container">
-            <img id="theme-img" src="images/sun-light.svg" alt="theme-button">
-         </button>
-   </nav>
+            <img id="theme-img" src="images/half-moon.svg" alt="theme-button">
+         </button> -->
+      </nav>
    </header>
 
    <main>
@@ -51,7 +56,7 @@
 
       <section id="about" class="about snap-page surface">
          <h3 class="section-title title">About</h3>
-         <div class="about-style container border">
+         <div class="about-style container">
             <img src="images/profile.svg" alt="profile_img" class="profile_img">
             <p class="introduction font">AI에게 대부분의 작업을 위임하지 않고 직접 만들어보며 배워 
                적절히 지시하고 판단할 수 있게 되는 것을 지향합니다.</p>
@@ -73,6 +78,9 @@
 
       <section id="projects" class="projects snap-page surface">
          <h3 class="section-title title">Projects</h3>
+         <div class="projects-container container">
+            <button id="load-btn" class="load-btn container border hover-bubble">불러오기</button>
+         </div>
       </section> 
 
    </main>
@@ -81,14 +89,14 @@
    <div class="snap-page surface">
       <section id="contact" class="contact">
          <h3 class="section-title title">Contact</h3>
-         <form action="" class="contact-form background font">
+         <form action="" class="contact-form container font">
             <label for="name">이름:</label>
             <input type="text" id="name" name="name" class="surface" required>
             <label for="email">이메일:</label>
             <input type="email" id="email" name="email" class="surface" required>
             <label for="message">메시지:</label>
             <textarea id="message" name="message" class="surface" required></textarea>
-            <button type="submit" id="submit-btn" class="hover-bubble font">보내기</button>
+            <button type="submit" id="submit-btn" class="hover-bubble font container border">보내기</button>
          </form>
       </section>
       <footer>

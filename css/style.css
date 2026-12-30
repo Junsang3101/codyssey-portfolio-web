@@ -16,6 +16,7 @@
 }
 
 /* 색칠 */
+.invisible-bg { background-color: transparent; }
 .background { background-color: var(--bg); }
 .surface { background-color: var(--surface); }
 .container { background-color: var(--container); }
@@ -97,12 +98,10 @@ a {
    position: fixed;
    top: 1rem;
    right: 1rem;
-   padding: 1rem;
 
    display: flex;
    flex-direction: column;
    align-items: center;
-   border-radius: 1rem;
    gap: 1rem
 }
 .desktop-menubar {
@@ -189,6 +188,18 @@ a {
    padding: 1rem;
 }
 
+/* projects */
+.projects-container {
+   display: grid;
+   width: min-content;
+   height: min-content;
+   align-self: center;
+   align-items: center;
+   justify-items: center;
+   padding: 3rem;
+   border-radius: 1rem;
+}
+
 /* contact */
 .contact-form {
    display: grid;
@@ -213,7 +224,7 @@ a {
 #submit-btn {
    grid-column: 1 / span 2;
    justify-self: center;
-   padding: 10px 20px;
+   padding: 0px 10px;
    border-radius: 5px;
    cursor: pointer;
 }
@@ -252,10 +263,32 @@ footer > *{
    .section-title {
       padding-top: 1rem;
    }
-   .menubar {
-      display: none;
+   /* .menubar {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      
+      width: fit-content;
+      align-items: center;
+
+      display: flex;
+      flex-direction: row;
+      gap: 0rem
    }
-   .desktop-menubar {
+   .menu-list {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      list-style-type: none;
+      width: fit-content;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      margin-left: 3rem;
+      padding: 0rem;
+      gap: 4rem;
+   } */
+
+   /* .desktop-menubar {
       display: flex;
       position: fixed;
       width: 100%;
@@ -271,7 +304,7 @@ footer > *{
       margin-bottom: 0.5rem;
       padding: 0rem;
       gap: 5.5rem;
-   }
+   } */
    .hero-container {
       display: flex;
       flex-direction: row;
