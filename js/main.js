@@ -9,12 +9,12 @@ const goToAbout = document.querySelector('#goto-about');
 const goToSkills = document.querySelector('#goto-skills');
 const goToProjects = document.querySelector('#goto-projects');
 const goToContact = document.querySelector('#goto-contact');
-// const loadBtn = document.querySelector('#load-btn)');
+const loadBtn = document.querySelector('#load-btn');
 const TopBtn = document.querySelector('#totop-btn');
 
 const BASE_URL = 'https://api.github.com/'
 const USER_NAME = 'Junsang3101'
-const THRESHOLD = '300';   // 위로 가기 버튼 나오는 위치
+const THRESHOLD = 300;   // 위로 가기 버튼 나오는 위치
 let ticking = false;       // 스크롤시 이벤트 실행 상태 플래그 변수
 
 class State{
@@ -66,8 +66,9 @@ class State{
       }
    }
 }
-
 let Status = new State();
+
+// 테마 토글 버튼
 themeToggleBtn.addEventListener('click', ()=> {
    Status.themeToggle();
 })
@@ -96,7 +97,6 @@ window.addEventListener('scroll', ()=> {
       ticking = true;
    }
 }, { passive: true });
-
 function updateOnScroll() {
    const y = window.scrollY;
    // console.log(ticking, y, TopBtn.style.display, THRESHOLD)
@@ -105,11 +105,38 @@ function updateOnScroll() {
    ticking = false;
 };
 
+// 위로가기 버튼
 TopBtn.addEventListener('click', () => {
    goToTarget('#hero');
 });
 
-async function fetchUserRepos(username) {
-   const res = await fetch(BASE_URL+"users/"+USER_NAME+"/repos?");
-   return res.json();
+// git api 관련
+function renderProjectCard(repo) {
+   const cardsHtml = filteredRepos.map((repo) => {
+      const {
+      name,
+      description,
+      language,
+      } = repo;
+   })
 }
+async function fetchUserRepos() {
+   const res = await fetch(BASE_URL+"users/"+USER_NAME+"/repos?");
+   if (!res.ok) { throw new Error('저장소를 불러오는데 실패했습니다.') } 
+   return await res.json();
+}
+loadBtn.addEventListener('click', async ()=> {
+   try {
+      const data = await fetchUserRepos();
+      const repos = data.map(({ name, description, language }) => ({
+         name,
+         description,
+         language,
+      }))
+      for (let i=0; i<6; i++) {
+         console.log(repos[i]);
+      }
+   } catch (err) {
+      loadBtn.textContent = "재시도";
+   }
+});
