@@ -12,7 +12,6 @@ const goToContact = document.querySelector('#goto-contact');
 const loadBtn = document.querySelector('#load-btn');
 const TopBtn = document.querySelector('#totop-btn');
 
-const BASE_URL = 'https://api.github.com/'
 const USER_NAME = 'Junsang3101'
 const THRESHOLD = 300;   // 위로 가기 버튼 나오는 위치
 let ticking = false;       // 스크롤시 이벤트 실행 상태 플래그 변수
@@ -111,20 +110,34 @@ TopBtn.addEventListener('click', () => {
 });
 
 // git api 관련
-function renderProjectCard(repo) {
-   const cardsHtml = filteredRepos.map((repo) => {
-      const {
-      name,
-      description,
-      language,
-      } = repo;
-   })
+function renderProjectCards(repos) {
+  const container = document.querySelector('#projects-container');
+  if (!container || !Array.isArray(repos)) return;
+
+  container.innerHTML = repos
+    .map(({ name, description}) => `
+      <article class="${name} project-card container hover-bubble shadow">
+        <p class="p-element font">${name ?? ''}</p>
+        <p class="p-element font">설명:<br>${description ?? '설명 없음'}</p>
+      </article>
+    `)
+    .join('');
 }
 async function fetchUserRepos() {
-   const res = await fetch(BASE_URL+"users/"+USER_NAME+"/repos?");
+   const res = await fetch("https://api.github.com/users/"+USER_NAME+"/repos?");
    if (!res.ok) { throw new Error('저장소를 불러오는데 실패했습니다.') } 
    return await res.json();
 }
+
+async function fetchTop3Lang(user, repo) {
+   const res = await fetch(`https://api.github.com/repos/${user}}/${repo}/languaes`);
+   if (!res.ok) throw new Error(`요청 실패 ${repo.Status}`);
+
+   const data = await res.json();
+   const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
+   const top3 = entries.slice(0, 3);
+}
+
 loadBtn.addEventListener('click', async ()=> {
    try {
       const data = await fetchUserRepos();
@@ -136,6 +149,8 @@ loadBtn.addEventListener('click', async ()=> {
       for (let i=0; i<6; i++) {
          console.log(repos[i]);
       }
+      renderProjectCards(repos);
+      loadBtn.textContent = "새로고침";
    } catch (err) {
       loadBtn.textContent = "재시도";
    }

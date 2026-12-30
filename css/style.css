@@ -20,11 +20,10 @@
 .title { color: var(--title); }
 .font { color: var(--font); }
 
-/* 호버 효과 */
+/* 효과 */
 .hover-bubble { display: inline-block; transition: transform 0.2s ease, filter 0.2s ease; }
 .hover-bubble:hover { transform: scale(1.08); }
-.hover-visible { opacity: 0%; }
-.hover-visible:hover { opacity: 100%; }
+.shadow { box-shadow: 0px 5px 20px var(--font); }
 
 html {
    scroll-snap-type: y mandatory;
@@ -160,12 +159,30 @@ a { text-decoration: none; font-weight: bold; }
 /* projects */
 .projects-container {
    display: grid;
+   grid-template-columns: 1fr 1fr;
+   grid-template-rows: 1fr 1fr;
    width: min-content;
    height: min-content;
+   padding: 1rem;
    align-self: center;
    justify-items: center;
-   padding: 3rem;
    border-radius: 1rem;
+   gap: 1rem;
+}
+.project-card {
+   min-width: 13rem;
+   min-height: 13rem;
+   margin-top: 1rem;
+   border-radius: 1rem;
+}
+.p-element {
+   margin-top: 1rem;
+   margin-bottom: 0rem;
+   margin-left: 1rem;
+   font-weight: bold;
+}
+.load-btn {
+   align-self: center;
 }
 
 /* contact */
@@ -231,5 +248,8 @@ footer > * {
       padding-bottom: 3rem;
       justify-content: center;
       gap: 5rem;
+   }
+   .projects-container {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
    }
 }
