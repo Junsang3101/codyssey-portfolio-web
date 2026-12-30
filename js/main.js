@@ -118,7 +118,7 @@ function renderProjectCards(repos) {
     .map(({ name, description}) => `
       <article class="${name} project-card container hover-bubble shadow">
         <p class="p-element font">${name ?? ''}</p>
-        <p class="p-element font">설명:<br>${description ?? '설명 없음'}</p>
+        <p class="p-element font"><br>${description ?? '설명 없음'}</p>
       </article>
     `)
     .join('');
@@ -130,21 +130,23 @@ async function fetchUserRepos() {
 }
 
 async function fetchTop3Lang(user, repo) {
-   const res = await fetch(`https://api.github.com/repos/${user}}/${repo}/languaes`);
+   const res = await fetch(`https://api.github.com/repos/${user}/${repo}/languages`);
    if (!res.ok) throw new Error(`요청 실패 ${repo.Status}`);
 
    const data = await res.json();
    const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
    const top3 = entries.slice(0, 3);
+   return 
 }
 
 loadBtn.addEventListener('click', async ()=> {
    try {
       const data = await fetchUserRepos();
-      const repos = data.map(({ name, description, language }) => ({
+      const repos = data.map(({ name, description }) => ({
          name,
-         description,
-         language,
+         description: description ? 
+         description.length > 20 ?
+         `${description.slice(0, 20)}...` : description : "",
       }))
       for (let i=0; i<6; i++) {
          console.log(repos[i]);

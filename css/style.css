@@ -170,10 +170,12 @@ a { text-decoration: none; font-weight: bold; }
    gap: 1rem;
 }
 .project-card {
-   min-width: 13rem;
-   min-height: 13rem;
+   min-width: 10rem;
+   min-height: 10rem;
    margin-top: 1rem;
+   padding: 0.3rem;
    border-radius: 1rem;
+   font-size: 1rem;
 }
 .p-element {
    margin-top: 1rem;
