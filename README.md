@@ -47,9 +47,9 @@
 VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기능으로 개발하였습니다.
 
 ### 4-2. HTML 구조 (시맨틱 마크업) 
-- `div`태그로만 감싸지 않고 `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` 같은 시멘틱 태그를 적극 사용했습니다.  
-- 네비게이션(햄버거 메뉴)에 앵커 링크를 또한 달았고, 이미지엔 alt로 설명을 적어놓았습니다.  
-- 폼 요소 `label`와 `input`간에 알맞게 연결하였습니다.
+- [x] `div`태그로만 감싸지 않고 `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` 같은 시멘틱 태그를 적극 사용했습니다.  
+- [x] 네비게이션(햄버거 메뉴)에 앵커 링크를 또한 달았고, 이미지엔 alt로 설명을 적어놓았습니다.  
+- [x] 폼 요소 `label`와 `input`간에 알맞게 연결하였습니다.
 
 ### 4-3. CSS 스타일링 (레이아웃 & 반응형) 
 - [x] 외부 스타일 시트 `css/style.css`를 사용하였으며,  
