@@ -1,5 +1,7 @@
 const html = document.documentElement;
 
+const heroContents = document.querySelectorAll('.hero-contents');
+
 const menuBar = document.querySelector('.menubar');
 const menuToggle = document.querySelector('.menu-toggle');
 const menuList = document.querySelector('.menu-list');
@@ -95,6 +97,38 @@ menuToggle.addEventListener('click', () => {
    menuList.classList.toggle('active');
 });
 
+// hero 타이핑
+async function heroTyping() {
+   heroContents.textContent = "";
+
+   const line1 = "안녕하세요, ";
+   const line2 = "개발자 ";
+   const line3 = "배준상입니다. ";
+   const length1 = line1.length;
+   const length2 = line2.length;
+   const length3 = line3.length;
+   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+
+   let temp;
+   temp = line1 ?? "";
+   for (let i = 0; i<length1; i++) {
+     heroContents[0].textContent = temp.slice(0, i);
+      await delay(60);
+   }
+   temp = line2 ?? "";
+   for (let i = 0; i<length2; i++) {
+      heroContents[1].textContent = temp.slice(0, i);
+      await delay(60);
+   }
+   temp = line3 ?? "";
+   for (let i = 0; i<length3; i++) {
+      heroContents[2].textContent = temp.slice(0, i);
+      await delay(60);
+   }
+}
+heroTyping();
+
 // hero 섹션 바로가기 버튼
 function goToTarget(selector) {
    const target = document.querySelector(selector);
@@ -132,7 +166,7 @@ TopBtn.addEventListener('click', () => {
 });
 
 // contact 폼
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
    e.preventDefault();
 
    const name = contactForm.name.value.trim();
@@ -150,9 +184,27 @@ contactForm.addEventListener('submit', (e) => {
       return;
    }
 
-   result.textContent = '전송 완료!';
-   contactForm.reset();
+   result.textContent = '전송 중...';
+
+   try {
+      const res = await fetch('https://formspree.io/f/mdezjzvy', {
+         method: 'POST',
+         headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+         },
+         body: JSON.stringify({ name, email, message }),
+      });
+
+      if (!res.ok) throw new Error('전송 실패');
+
+      result.textContent = '전송 완료!';
+      contactForm.reset();
+   } catch (err) {
+      result.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+   }
 });
+
 
 
 // git api 관련

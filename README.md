@@ -119,3 +119,10 @@ VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기
 - [x] `GitHub Api` 연동
 - [x] 폼 유효성 검사
 - [x] README에 프로젝트 설명, 사용 기술, 배포 URL, 스크린샷
+
+### 보너스 과제
+- [x] 프로젝트 필터링
+- [x] 타이핑 효과 `.textcontents()` 메소드로 DOM 요소를 `async`, `await`와 `promise` 객체를 이용해 타임아웃으로 딜레이를 구현해 타이핑을 구현하였습니다.
+- [x] 폼 실제 전송
+![전송 결과](evidence/formspree.png)
+- [x] 시스템 다크 모드 감지 - 다크 모드 전환 버튼을 누르지 않으면 os설정에 따라 실시간으로 바뀝니다. (light-dark() 사용)
