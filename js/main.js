@@ -10,73 +10,71 @@ const goToSkills = document.querySelector('#goto-skills');
 const goToProjects = document.querySelector('#goto-projects');
 const goToContact = document.querySelector('#goto-contact');
 const loadBtn = document.querySelector('#load-btn');
+const contactForm = document.querySelector('#contact-form');
 const TopBtn = document.querySelector('#totop-btn');
 
 const USER_NAME = 'Junsang3101'
 const THRESHOLD = 300;   // 위로 가기 버튼 나오는 위치
 let ticking = false;       // 스크롤시 이벤트 실행 상태 플래그 변수
 
-class State{
-   constructor(theme = 'none') {
-      this.theme = theme;
+const State = {
+   theme: 'none', // 'none' | 'light' | 'dark'
+};
 
-      this.setThemeImgOS();
-   }
+function getSystemTheme() {
+   const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+   return isDark ? 'dark' : 'light';
+}
 
-   getSystemTheme() {
-      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return isDark ? 'dark' : 'light';
-   }
-
-   setThemeImgOS() {
-      const currentTheme = this.getSystemTheme();
-      if (currentTheme === "light") {
-         themeImg.src = 'images/half-moon.svg';
-         themeImg.src = 'images/half-moon.svg';
-      } else{
-         themeImg.src = 'images/sun-light.svg';
-      }
-   }
-
-   setThemeImg() {
-      if (this.theme === 'none' || this.theme === 'light') {
-         themeImg.src = 'images/half-moon.svg';
-      } else{
-         themeImg.src = 'images/sun-light.svg';
-      }
-   }
-
-   themeToggle() {
-      if (this.theme === 'none') {
-         this.theme = this.getSystemTheme();
-      } 
-      this.theme = (this.theme === 'dark') ? "light" : "dark";
-      this.setThemeImg();
-      this.applyTheme();
-   }
-
-   clearTheme() {
+function applyTheme() { 
+   if (State.theme === 'dark' || State.theme === 'light') {
+      html.dataset.theme = State.theme;
+   } else {
       delete html.dataset.theme;
    }
-   
-   applyTheme() {
-      if (this.theme != 'none') {
-         html.dataset.theme = this.theme;
-      }
-   }
 }
-let Status = new State();
+
+function setThemeImg() {
+   const effectiveTheme = State.theme === 'none' ? getSystemTheme() : State.theme;
+   themeImg.src = effectiveTheme === 'dark'
+      ? 'images/sun-light.svg'
+      : 'images/half-moon.svg';
+}
+
+function initTheme() {
+   const savedTheme = localStorage.getItem('theme');
+   if (savedTheme === 'light' || savedTheme === 'dark') {
+      State.theme = savedTheme;
+   }
+   applyTheme();
+   setThemeImg();
+}
+
+function toggleTheme() {
+   const baseTheme = State.theme === 'none' ? getSystemTheme() : State.theme;
+   State.theme = baseTheme === 'dark' ? 'light' : 'dark';
+
+   localStorage.setItem('theme', State.theme);
+   applyTheme();
+   setThemeImg();
+}
+
+function clearTheme() {
+   State.theme = 'none';
+   localStorage.removeItem('theme');
+   applyTheme();
+   setThemeImg();
+}
+
+// 초기 복원
+initTheme();
 
 // 테마 토글 버튼
-themeToggleBtn.addEventListener('click', ()=> {
-   Status.themeToggle();
-})
+themeToggleBtn.addEventListener('click', toggleTheme);
 
 // 메뉴 토글 버튼
 menuToggle.addEventListener('click', () => {
-   const isOpen = menuList.style.display === 'flex';
-
-   menuList.style.display = isOpen ? 'none' : 'flex';
+   menuList.classList.toggle('active');
 });
 
 // hero 섹션 바로가기 버튼
@@ -96,11 +94,18 @@ window.addEventListener('scroll', ()=> {
       ticking = true;
    }
 }, { passive: true });
+
 function updateOnScroll() {
    const y = window.scrollY;
    // console.log(ticking, y, TopBtn.style.display, THRESHOLD)
    
-   TopBtn.style.display = (y>=THRESHOLD) ? 'block':'none';
+   if (y<=THRESHOLD) {
+      TopBtn.style.display = 'none';
+      menuBar.style.background = 'var(--bg)';
+   } else {
+      TopBtn.style.display = 'block';
+      menuBar.style.background = 'transparent';
+   }
    ticking = false;
 };
 
@@ -108,6 +113,11 @@ function updateOnScroll() {
 TopBtn.addEventListener('click', () => {
    goToTarget('#hero');
 });
+
+// contact 폼
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+})
 
 // git api 관련
 function renderProjectCards(repos) {

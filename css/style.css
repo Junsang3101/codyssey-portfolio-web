@@ -76,10 +76,12 @@ a { text-decoration: none; font-weight: bold; }
    position: fixed;
    display: flex;
    flex-direction: column;
+   padding: 0.7rem;
    top: 1rem;
    right: 1rem;
    align-items: center;
    gap: 1rem;
+   border-radius: 2rem;
 }
 
 .menu-toggle {
@@ -99,6 +101,9 @@ a { text-decoration: none; font-weight: bold; }
    margin: 0;
    gap: 1.5rem;
    list-style-type: none;
+}
+.menu-list.active {
+   display: flex;
 }
 
 .menu-link { font-size: 1.3rem; }
