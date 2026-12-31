@@ -14,14 +14,13 @@
 
 ## 2. 프로젝트 구조
 ``` text
-│  index.html
+├──evidence
+│
 │  README.md
-│  
+│  index.html
+├──images
 ├──css
 │  └─style.css
-│      
-├──images
-│      
 └──js
     └─main.js
 ```
@@ -35,16 +34,17 @@
 - [x] 2. HTML 구조 (시맨틱 마크업) 
 - [x] 3. CSS 스타일링 (레이아웃 & 반응형) 
 - [x] 4. JavaScript 기초 (DOM & 이벤트)
-- [ ] 6. 폼 UX
-- [ ] 7. ES6+ 문법 & 배열 메서드
-- [ ] 8. 비동기 처리 & API 연동 - 로딩+etc 구현 필요
-- [ ] 9. 상태 관리 패턴 
-- [ ] 10. 배포
-- [ ] 보너스 과제
+- [x] 6. 폼 UX
+- [x] 7. ES6+ 문법 & 배열 메서드
+- [x] 8. 비동기 처리 & API 연동 - 로딩+etc 구현 필요
+- [x] 9. 상태 관리 패턴 
+- [x] 10. 배포
+- [x] 보너스 과제
 
 ### 4-1. 프로젝트 기본 구성
 프로젝트 최소 구성 요건에 맞춰  
-`index.html`, `css/style.css`, `js/`, `images/`를 포함하여 구성하였습니다.
+`index.html`, `css/style.css`, `js/`, `images/`를 포함하여 구성하였습니다.  
+VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기능으로 개발하였습니다.
 
 ### 4-2. HTML 구조 (시맨틱 마크업) 
 - `div`태그로만 감싸지 않고 `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` 같은 시멘틱 태그를 적극 사용했습니다.  
@@ -52,32 +52,53 @@
 - 폼 요소 `label`와 `input`간에 알맞게 연결하였습니다.
 
 ### 4-3. CSS 스타일링 (레이아웃 & 반응형) 
-- 외부 스타일 시트 `css/style.css`를 사용하였으며,  
+- [x] 외부 스타일 시트 `css/style.css`를 사용하였으며,  
 `CSS` 변수를 활용해 색상 폰트 등을 사용하였고 간격은 개별로 관리하였습니다.  
-- 다크모드용 `[data-theme="dark"]`를 정의하였습니다.  
-- 네비게이션(햄버거 메뉴) 는 `flex` project 카드는 `grid`로 요구사항에 맞췄습니다.  
-- 기본적으로 모바일 퍼스트로 작성한 후 `@media`를 활용해 `768px`, `1024px` 를 브레이크 포인트로 잡아 놨습니다.  
-- 마우스를 올려놨을 시(hover) 및 project 카드의 그림자 시각효과도 구현하였습니다.
+- [x] 다크모드용 `[data-theme="dark"]`를 정의하였습니다.  
+- [x] 네비게이션(햄버거 메뉴) 는 `flex` project 카드는 `grid`로 요구사항에 맞췄습니다.  
+- [x] 기본적으로 모바일 퍼스트로 작성한 후 `@media`를 활용해 `768px`, `1024px` 를 브레이크 포인트로 잡아 놨습니다.  
+- [x] 마우스를 올려놨을 시(hover) 및 project 카드의 그림자 시각효과도 구현하였습니다.  
+- [x] 반응형 디자인으로 네비게이션 모양은 바꾸지 않고 `grid-template-columns` 나 `flex-direction` 를 사용하여 디자인을 변경하였습니다.
+
+구현 예시
+| 모바일 퍼스트 | width:1024px 이상 (데스크톱) |
+| --- | --- | 
+| ![모바일/태블릿](evidence/hero.png) | ![데스크톱](evidence/desktop-hero.png) |
 
 ### 4-4. JavaScript 기초 (DOM & 이벤트)
-- `var` 대신 `const`, `let`으로 구현하였고, 인라인으로 JavaScript를 집어넣지 않고 `defer`하였습니다.  
-- `onclick1` 속성이 아닌 `addEventListener`로 이벤트를 연결해 햄버거 버튼 + a 를 구현하였습니다.  
+- [x] `var` 대신 `const`, `let`으로 구현하였고, 인라인으로 JavaScript를 집어넣지 않고 `defer`하였습니다.  
+- [x] `onclick1` 속성이 아닌 `addEventListener`로 이벤트를 연결해 햄버거 버튼 + a 를 구현하였습니다.  
 
 ### 4-5. 인터랙션 구현
 - [x] `classList.toggle('active')`를 활용해 햄버거 버튼을 구현함
 - [x] 네비게이션 메뉴 클릭 시 부드럽게 이동
 - [x] 300px 이상 내릴 시 위로가기 버튼이 나타남
 - [x] 일정 스크롤 내리면 메뉴(햄버거)의 배경색이 사라짐 
-- [x] 다크모드 구현 및 로컬 스토리지에 저장해 새로고침 후 유지
+- [x] 다크모드 구현 및 로컬 스토리지에 저장해 새로고침 후 유지  
+
+위로가기 버튼이 생기고, 햄버거 버튼의 배경이 사라집니다. 
+| 맨 위 | 스킬 섹션 |
+| --- | --- | 
+| ![맨 위](evidence/hero.png) | ![스킬 섹션](evidence/skills.png) |
+
 
 ### 4-6. 폼 UX
-
+- [x] Contact 섹션에 문의 폼이 존재
+- [x] 필수값 검증이 존재 (required)
+- [x] 이메일 형식 검증이 존재한다.
+- [x] 에러 메시지가 입력 필드 위에 표시된다.
+- [x] 제출 시 `event.preventDefault()`로 새로고침을 방지하고, 성공 메시지를 표시한다.
 
 ### 4-7. ES6+ 문법 & 배열 메서드
+- [x] 화살표 함수를 적절히 사용해 콜백함수를 만들지 않고 구현하였다.
+- [x] 템플릿 리터럴(`${var}`)을 활용해 프로젝트 섹션에 프로젝트 카드를 동적으로 생성하였다.
+- [x] 프로젝트 섹션에서 저장소 데이터를 받아와 구조할당해서 프로젝트 카드를 `renderProjectCards()`함수로 프로젝트 카드를 그렸다.
+- [x] 배열 메소드 `map`, `filter`, `forEach`를 프로젝트 섹션 구현에 사용하였다.
+
 
 ### 4-8. 비동기 처리 & API 연동
-`async` 키워드를 통해 `fetch` 함수들에서 `await`할 수 있게하였고, 엔드포인트를 `https://api.github.com/users/junsang3101/repos`로 지정하였습니다.  
-project 카드를 불러오는 코드를 `try/catch`로 감싸 예외처리를 하였습니다.  
+- [x] `async` 키워드를 통해 `fetch` 함수들에서 `await`할 수 있게하였고, 엔드포인트를 `https://api.github.com/users/junsang3101/repos`로 지정하였습니다.  
+- [x] project 카드를 불러오는 코드를 `try/catch`로 감싸 예외처리를 하였습니다.  
 
 ### 4-9. 상태 관리 패턴
 `이벤트 -> 상태 변경 -> 화면 업데이트` 예시 3가지
@@ -85,7 +106,8 @@ project 카드를 불러오는 코드를 `try/catch`로 감싸 예외처리를 �
 테마 정보를 `state` 상태 테이블에 저장하고 `toggleTheme()`, `applyTheme()` 등 여러 함수들을 만들고, `localStorage`의 `setItem()`, `getItem()` 메소드를 활용해 테마를 한 번 토글하면 저장/불러오기를 통해 새로고침해도 테마가 유지되도록 구현하였다.
 2. API 호출 → 로딩/성공/에러 상태 변경 → Projects 섹션 렌더링 변경  
 프로젝트 관련 상태를 `state` 상태 테이블에 저장하고 상태에 따라 화면을 `renderProject()` 함수로 렌더하게 하였다.
-3.
+3. 폼 입력 → 유효성 상태 변경 → 에러 메시지 표시/숨김  
+폼 입력 시 유효성 검사 후 에러 메시지 표시/숨김은 아니고 `textContent`로 보이고 안보이고 설정하였음
 
 ### 4-10. 배포
 - [x] `GitHub Pages로 배포하였다 `https://junsang3101.github.io/codyssey-portfolio-web`
@@ -93,5 +115,5 @@ project 카드를 불러오는 코드를 `try/catch`로 감싸 예외처리를 �
 - [x] 반응형 레이아웃
 - [x] 인터랙션 (햄버거 메뉴, 다크 모드, 스크롤 등)
 - [x] `GitHub Api` 연동
-- [ ] 폼 유효성 검사
-- [ ] README에 프로젝트 설명, 사용 기술, 배포 URL, 스크린샷
+- [x] 폼 유효성 검사
+- [x] README에 프로젝트 설명, 사용 기술, 배포 URL, 스크린샷

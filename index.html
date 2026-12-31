@@ -61,8 +61,8 @@
 
       <section id="projects" class="projects snap-page surface">
          <h3 class="section-title title">Projects</h3>
-         <div id="projects-container" class="projects-container">
-         </div>
+         <div id="projects-filters" class="projects-filters"></div>
+         <div id="projects-container" class="projects-container"></div>
          <button id="load-btn" class="load-btn container border hover-bubble">불러오기</button>
       </section> 
 
@@ -70,16 +70,20 @@
    <button id="totop-btn" class="hover-bubble border">Top</button>
 
    <div class="snap-page surface">
-      <section id="contact" class="contact">
+      <section id="contact" class="contact" >
          <h3 class="section-title title">Contact</h3>
-         <form action="" id="contact-form" class="contact-form container font">
+         <form action="" id="contact-form" class="contact-form container font" novalidate>
+            <div></div><small id="name-error" class="error"></small>
             <label for="name">이름:</label>
             <input type="text" id="name" name="name" class="surface" required>
+            <div></div><small id="email-error" class="error"></small>
             <label for="email">이메일:</label>
             <input type="email" id="email" name="email" class="surface" required>
+            <div></div><small id="message-error" class="error"></small>
             <label for="message">메시지:</label>
             <textarea id="message" name="message" class="surface" required></textarea>
             <button type="submit" id="submit-btn" class="hover-bubble font container border">보내기</button>
+            <small id="form-result" class="font"></small>
          </form>
       </section>
       <footer>
@@ -90,4 +94,5 @@
       </footer>
    </div>
 </body>
+
 </html>

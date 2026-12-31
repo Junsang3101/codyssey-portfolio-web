@@ -1,6 +1,7 @@
 :root {
    color-scheme: light dark;
 
+   --error: red;
    --bg: light-dark(#b9b9b9, #1f1f1f);
    --surface: light-dark(#e4e4e4, #323232);
    --container: light-dark(#f2f2f2, #535353);
@@ -19,6 +20,7 @@
 .border { border: 3px solid var(--border); }
 .title { color: var(--title); }
 .font { color: var(--font); }
+.error { color: var(--error);}
 
 /* 효과 */
 .hover-bubble { display: inline-block; transition: transform 0.2s ease, filter 0.2s ease; }
@@ -164,8 +166,7 @@ a { text-decoration: none; font-weight: bold; }
 /* projects */
 .projects-container {
    display: grid;
-   grid-template-columns: 1fr 1fr;
-   grid-template-rows: 1fr 1fr;
+   grid-template-columns: 1fr 1fr 1fr;
    width: min-content;
    height: min-content;
    padding: 1rem;
@@ -177,26 +178,33 @@ a { text-decoration: none; font-weight: bold; }
 .project-card {
    min-width: 10rem;
    min-height: 10rem;
-   margin-top: 1rem;
+   margin-top: 0.5rem;
    padding: 0.3rem;
    border-radius: 1rem;
    font-size: 1rem;
 }
 .p-element {
-   margin-top: 1rem;
+   margin-top: 0.5rem;
    margin-bottom: 0rem;
-   margin-left: 1rem;
+   margin-left: 0.5rem;
    font-weight: bold;
 }
+.lang-list {
+   width: fit-content;
+   height: fit-content;
+   padding-right: 1rem;
+   border-radius: 1rem;
+}
 .load-btn {
+   height: 3rem;
+   width: 7rem;
    align-self: center;
 }
 
 /* contact */
 .contact-form {
    display: grid;
-   grid-template-columns: repeat(2, 1fr);
-   grid-template-rows: repeat(3, auto);
+   grid-template-columns: 1fr 1fr;
    margin: 0 auto;
    border-radius: 5px;
    padding-top: 10px;
@@ -244,7 +252,7 @@ footer > * {
 @media (min-width: 768px) { .skills-icons { grid-template-columns: repeat(4, 1fr); } }
 
 @media (min-width: 1024px) {
-   html { font-size: 20px; }
+   html { font-size: 16px; }
    .hero > h2 { padding-top: 4rem; }
    .section-title { padding-top: 1rem; }
    .hero-container {
