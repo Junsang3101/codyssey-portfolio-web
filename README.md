@@ -3,6 +3,9 @@
 ## 0. 프로젝트 개요
 웹 개발 기초 언어 HTML, CSS, JavaScript 및 외부 라이브러리 없이 웹을 만들어  
 단순히 화면을 그리는게 아니라 "사용자 이벤트 → DOM 조작 → 화면 변화"가 연결되는 웹의 동작 원리를 이해한다.
+  
+GitHub Page 링크 : 
+[https://junsang3101.github.io/codyssey-portfolio-web](https://junsang3101.github.io/codyssey-portfolio-web/)
 
 ## 1. 개발 환경
 
@@ -26,7 +29,12 @@
 ```
 
 ## 3. 과제 목표
-
+- 시멘틱 태그를 왜 사용하는지 알고 웹 구조를 설계하기
+- `CSS` 에서 `flex`와`grid`의 차이 알기
+- `querySelector`로 DOM을 선택하고, `addEventListener`로 이벤트 연결
+- 화살표 함수(콜백 함수)의 역할 이해하고 적절히 잘 사용
+- `fetch`와 `async`/`await`, 비동기 데이터에 대한 이해
+- 상태 렌더링 흐름에 대한 이해
 
 ## 4. 기능 요구사항
 아래 자세히 기술하였음
