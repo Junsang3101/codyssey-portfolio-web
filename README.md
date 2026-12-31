@@ -121,7 +121,9 @@ VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기
 - [x] README에 프로젝트 설명, 사용 기술, 배포 URL, 스크린샷
 
 ### 보너스 과제
-- [x] 프로젝트 필터링
+- [x] 상태 테이블에 프로젝트 섹션의 정보를 저장하고 (`allLanguages`, `selectedLanguages` 등) `allLanguages`의 목록에서 필터 상호작용 시  항목을 가져와 `selectedLanguages`에 넣어 목록을 다시 렌더링합니다.  
+![전송 결과](evidence/filter.png)
+
 - [x] 타이핑 효과 `.textcontents()` 메소드로 DOM 요소를 `async`, `await`와 `promise` 객체를 이용해 타임아웃으로 딜레이를 구현해 타이핑을 구현하였습니다.
 - [x] 폼 실제 전송
 ![전송 결과](evidence/formspree.png)

@@ -180,6 +180,9 @@ a { text-decoration: none; font-weight: bold; }
    border-radius: 1rem;
    gap: 1rem;
 }
+.projects-filters {
+   align-self: center;
+}
 .project-card {
    min-width: 10rem;
    min-height: 10rem;
