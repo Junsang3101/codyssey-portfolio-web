@@ -53,10 +53,10 @@ VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기
 
 ### 4-3. CSS 스타일링 (레이아웃 & 반응형) 
 - [x] 외부 스타일 시트 `css/style.css`를 사용하였으며,  
-`CSS` 변수를 활용해 색상 폰트 등을 사용하였고 간격은 개별로 관리하였습니다.  
+`CSS` 변수를 활용해 색상 폰트 등을 사용하였고 간격은 개별로 관리하고, 스타일 클래스(background, surface, hover-bubble 등)을 태그 클래스에 넣어 유지보수가 쉽고 재사용성과 일관성을 높일 수 있습니다.  
 - [x] 다크모드용 `[data-theme="dark"]`를 정의하였습니다.  
 - [x] 네비게이션(햄버거 메뉴) 는 `flex` project 카드는 `grid`로 요구사항에 맞췄습니다.  
-- [x] 기본적으로 모바일 퍼스트로 작성한 후 `@media`를 활용해 `768px`, `1024px` 를 브레이크 포인트로 잡아 놨습니다.  
+- [x] 기본적으로 모바일 퍼스트로 작성한 후 `@media`를 활용해 `768px`, `1024px` 를 브레이크 포인트로 잡아 놨습니다. 모바일을 기본으로 두고 크기에 따라 테블릿 데스크톱으로 변경하는 이유는 모바일은 화면이 작아 그릴게 적지만 데스크탑은 더 많고 복잡해 단순한 모바일을 먼저 작성합니다
 - [x] 마우스를 올려놨을 시(hover) 및 project 카드의 그림자 시각효과도 구현하였습니다.  
 - [x] 반응형 디자인으로 네비게이션 모양은 바꾸지 않고 `grid-template-columns` 나 `flex-direction` 를 사용하여 디자인을 변경하였습니다.
 
@@ -67,7 +67,7 @@ VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기
 
 ### 4-4. JavaScript 기초 (DOM & 이벤트)
 - [x] `var` 대신 `const`, `let`으로 구현하였고, 인라인으로 JavaScript를 집어넣지 않고 `defer`하였습니다.  
-- [x] `onclick1` 속성이 아닌 `addEventListener`로 이벤트를 연결해 햄버거 버튼 + a 를 구현하였습니다.  
+- [x] `onclick` 속성이 아닌 `addEventListener`로 이벤트를 연결해 햄버거 버튼 + a 를 구현하여 `onclick` 과 다르게 핸들러를 여러개 달아 기능을 관리할 수 있습니다.
 
 ### 4-5. 인터랙션 구현
 - [x] `classList.toggle('active')`를 활용해 햄버거 버튼을 구현함
@@ -93,7 +93,7 @@ VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기
 - [x] 화살표 함수를 적절히 사용해 콜백함수를 만들지 않고 구현하였다.
 - [x] 템플릿 리터럴(`${var}`)을 활용해 프로젝트 섹션에 프로젝트 카드를 동적으로 생성하였다.
 - [x] 프로젝트 섹션에서 저장소 데이터를 받아와 구조할당해서 프로젝트 카드를 `renderProjectCards()`함수로 프로젝트 카드를 그렸다.
-- [x] 배열 메소드 `map`, `filter`, `forEach`를 프로젝트 섹션 구현에 사용하였다.
+- [x] 배열 메소드 `map`으론 배열에서 원하는 요소만 꺼내고 수정하며 `fitler`로 가져온 저장소에서 원하는 저장소만 고르고, `forEach`로 저장소에 사용한 언어를 정리하는데 사용하였다.
 
 
 ### 4-8. 비동기 처리 & API 연동
@@ -107,7 +107,9 @@ VS Code 에 `Live Server - Ritwick Dey`를 설치해 `Open With Live Server` 기
 2. API 호출 → 로딩/성공/에러 상태 변경 → Projects 섹션 렌더링 변경  
 프로젝트 관련 상태를 `state` 상태 테이블에 저장하고 상태에 따라 화면을 `renderProject()` 함수로 렌더하게 하였다.
 3. 폼 입력 → 유효성 상태 변경 → 에러 메시지 표시/숨김  
-폼 입력 시 유효성 검사 후 에러 메시지 표시/숨김은 아니고 `textContent`로 보이고 안보이고 설정하였음
+폼 입력 시 유효성 검사 후 에러 메시지 표시/숨김은 아니고 `textContent`로 보이고 안보이고 설정하였음  
+
+상태를 전역 변수가 아니라 `const State {}` 로 구현했는데 이러면 데이터를 한곳에 묶어 관리가 편하기도 하지만 무엇보다 굴로벌 변수관 다르게 범위(scope)를 `import`/`export`로 관리할 수 있어 좋다.
 
 ### 4-10. 배포
 - [x] `GitHub Pages로 배포하였다 `https://junsang3101.github.io/codyssey-portfolio-web`
